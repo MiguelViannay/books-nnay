@@ -1,0 +1,156 @@
+/* css/editor.css */
+
+/* Tipografia específica para o editor (foco em leitura) */
+:root {
+  --font-editor: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+.editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-editor);
+  position: relative;
+}
+
+/* --- Cabeçalho do Editor --- */
+.editor-header {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-input {
+  font-size: 1.8rem;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  width: 70%;
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  background: transparent;
+}
+
+.title-input::placeholder {
+  color: #cbd5e0;
+}
+
+.save-status {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background-color: var(--bg-hover);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* --- Barra de Formatação (Rich Text) --- */
+/* --- Barra de Formatação (Rich Text) Escura --- */
+.editor-toolbar {
+  padding: 10px 40px;
+  background-color: #13111c; /* Fundo roxo/azul bem escuro */
+  border-bottom: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.editor-toolbar button,
+.font-selector {
+  background-color: #232136; /* Fundo dos botões ligeiramente mais claro */
+  border: 1px solid #393552;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  color: #ffffff; /* Letras totalmente brancas */
+  font-weight: 500;
+}
+
+.editor-toolbar button:hover,
+.font-selector:hover {
+  background-color: #393552;
+  border-color: #817c9c;
+}
+
+/* Quando o botão estiver ativo (ex: usando negrito) */
+.editor-toolbar button.active {
+  background-color: #9ccfd8; /* Um azul vibrante de destaque */
+  border-color: #9ccfd8;
+  color: #13111c; /* Letra escura para contraste */
+  box-shadow: 0 0 5px rgba(156, 207, 216, 0.4);
+}
+
+.divider {
+  color: #393552;
+  margin: 0 5px;
+  user-select: none;
+}
+/* --- Área de Texto Principal --- */
+.editor-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.text-editor {
+  width: 100%;
+  max-width: 750px; /* Largura ideal para leitura de livros */
+  min-height: 100%;
+  border: none;
+  outline: none;
+  font-family: var(--font-editor);
+  font-size: 1.15rem; /* Tamanho confortável */
+  line-height: 1.8;
+  color: var(--text-main);
+  padding-bottom: 60px; /* Espaço extra no final da folha */
+}
+
+/* Placeholder para elementos div (contenteditable) */
+.text-editor[contenteditable="true"]:empty:before {
+  content: attr(placeholder);
+  color: #a0aec0;
+  pointer-events: none;
+  display: block;
+  font-style: italic;
+}
+
+/* Estilos aplicados dentro do editor */
+.text-editor h2 {
+  font-family: var(--font-ui);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  color: var(--text-main);
+}
+
+/* --- Rodapé (Paginação) --- */
+.editor-footer {
+  padding: 15px 40px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #fafbfc;
+}
+
+.btn-page {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-page:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+#page-indicator {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  min-width: 100px;
+  text-align: center;
+}

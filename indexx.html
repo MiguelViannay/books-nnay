@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Nnay - Writer's Studio</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📚 Books Nnay</h2>
+                <button id="btn-theme" title="Toggle Dark/Light Mode" style="background: transparent; border: none; font-size: 1.2rem;">🌙</button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="toolbar">
+                    <button id="btn-new-book" class="btn-primary" title="Create a new book">+ New Book</button>
+                    <button id="btn-new-chapter" class="btn-secondary" title="Add chapter to selected book">+ Chapter</button>
+                </div>
+                <ul id="book-list" class="book-list"></ul>
+            </div>
+
+            <div class="sidebar-footer" style="flex-direction: column; align-items: center; gap: 15px;">
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <button id="btn-export" class="btn-secondary">⬇️ Backup</button>
+                    <button id="btn-import" class="btn-secondary">⬆️ Restore</button>
+                    <input type="file" id="file-import" accept=".json" style="display: none;">
+                </div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.5px;">
+                    2026 &copy; oneviannay
+                </span>
+            </div>
+        </aside>
+
+        <main class="editor-area">
+            <header class="editor-header">
+                <input type="text" id="chapter-title-input" class="title-input" placeholder="Select or create a chapter..." disabled>
+                <span id="save-status" class="save-status">Saved</span>
+            </header>
+
+            <div class="editor-toolbar" id="editor-toolbar">
+                <select id="font-selector" class="font-selector" title="Choose Font">
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="Arial, sans-serif">Arial</option>
+                    <option value="'Courier New', monospace">Courier New</option>
+                    <option value="'Times New Roman', serif">Times New Roman</option>
+                </select>
+                <span class="divider">|</span>
+
+                <button data-command="bold" title="Bold"><b>B</b></button>
+                <button data-command="italic" title="Italic"><i>I</i></button>
+                <button data-command="underline" title="Underline"><u>U</u></button>
+                <span class="divider">|</span>
+                <button data-command="formatBlock" data-value="H2" title="Subtitle">H2</button>
+                <button data-command="formatBlock" data-value="P" title="Paragraph">P</button>
+            </div>
+
+            <div class="editor-content">
+                <div id="main-text-editor" class="text-editor" contenteditable="false" placeholder="Your story begins here..."></div>
+            </div>
+
+            <footer class="editor-footer">
+                <button id="btn-prev-page" class="btn-page" disabled>⬅️ Prev Page</button>
+                <span id="page-indicator">Page 1 / 1</span>
+                <button id="btn-next-page" class="btn-page" disabled>Next Page ➡️</button>
+                <button id="btn-new-page" class="btn-secondary" style="margin-left: auto;" disabled>+ New Page</button>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
